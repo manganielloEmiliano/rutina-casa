@@ -269,6 +269,18 @@ function progress(s) {
   return Math.round(items.filter(Boolean).length / items.length * 100);
 }
 
+/** La sesión en curso se empezó otro día y todavía no se confirmó que se retoma hoy. */
+const isStale = s => !!s && localDay(new Date(s.date)) !== localDay(new Date()) && s.ackDay !== localDay(new Date());
+
+/**
+ * Una sesión de otro día sin ningún avance no tiene nada que perder: se cierra sola.
+ * Pasa por saveCurrent() para que el cierre también se propague a los otros dispositivos.
+ */
+function dropEmptyStaleSession() {
+  const s = state.current;
+  if (isStale(s) && progress(s) === 0 && !s.notes?.trim()) { state.current = null; saveCurrent(); }
+}
+
 /**
  * Único punto de escritura de la sesión en curso. Marca la fecha del cambio
  * (también al cerrarla: null + fecha = "se cerró") para que la sincronización
@@ -293,6 +305,7 @@ function setPath(obj, path, value) {
 const view = $('#view');
 
 function render() {
+  dropEmptyStaleSession();
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.view === state.view));
   if (state.view === 'ejercicios') view.innerHTML = renderLibrary();
   else if (state.view === 'historial') view.innerHTML = renderHistory();
@@ -341,7 +354,16 @@ function renderToday() {
   }
 
   const pct = progress(s);
-  return `
+  const staleBanner = isStale(s) ? `
+    <section class="card stale">
+      <p><b>Sesión del ${new Date(s.date).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'numeric' })} sin cerrar</b> (${pct}% hecho).</p>
+      <div class="row gap">
+        <button class="btn primary sm" data-act="continue-stale">Continuar</button>
+        <button class="btn ghost sm" data-act="finish">Guardar en historial</button>
+        <button class="btn ghost danger sm" data-act="discard">Descartar</button>
+      </div>
+    </section>` : '';
+  return `${staleBanner}
     <section class="card sticky-progress">
       <div class="row between">
         <div>
@@ -788,6 +810,10 @@ document.addEventListener('click', e => {
       scheduleSync();
       break;
     }
+    case 'continue-stale':
+      if (!s) return;
+      s.ackDay = localDay(new Date()); saveCurrent(); render();
+      break;
     case 'discard':
       if (!confirm('¿Descartar la sesión en curso?')) return;
       state.current = null; saveCurrent(); stopTimer(); render();

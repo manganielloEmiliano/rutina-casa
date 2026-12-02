@@ -104,6 +104,8 @@ code { font-size: .85em; background: var(--bg); padding: 1px 5px; border-radius:
 .btn.ghost { background: transparent; color: var(--accent); }
 .btn.primary { flex: 1; }
 .btn.danger { color: var(--danger); border-color: var(--danger); }
+.card.stale { border-color: var(--danger); }
+.card.stale p { margin: 0 0 10px; }
 .btn.sm { min-height: 36px; padding: 4px 12px; font-size: .9rem; }
 .btn.block { display: flex; width: 100%; margin-top: 8px; text-align: center; }
 .icon-btn {
