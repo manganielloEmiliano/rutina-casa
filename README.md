@@ -1,12 +1,12 @@
 # Rutina en Casa · Opción A (60 min)
 
-App web estática para seguir la rutina de entrenamiento en casa: pedaleador compacto, bandas elásticas (hasta 35 lb) y colchoneta.
+App web estática para seguir la rutina de entrenamiento en casa: pedaleador compacto, set de 5 bandas circulares (Amarilla, Roja, Negra, Violeta, Verde), pesa rusa blanda de 6 kg, soga para saltar y colchoneta.
 
 ## Qué hace
 
-- **Hoy**: checklist de la sesión por bloques (entrada en calor → 3 vueltas de pie/silla → 3 vueltas en colchoneta → 40 min de pedaleo → elongación), con reps y banda editables por vuelta.
-- **Temporizador guiado** con pitidos y vibración: 5 min de entrada en calor, 40 min de fondo constante o intervalos 2x2, descansos de 60 s y elongaciones. Mantiene la pantalla encendida cuando el navegador lo permite.
-- **Ejercicios**: ficha técnica de cada ejercicio con la adaptación biomecánica, búsqueda directa en YouTube Shorts y la opción de fijar **tu propio video de referencia** (link de YouTube/Shorts o GIF/MP4 por https).
+- **Hoy**: checklist de la sesión por bloques (entrada en calor → 3 vueltas de pie/silla → 3 vueltas en colchoneta → 40 min de cardio → elongación), con reps y banda editables por vuelta. Dos ejercicios tienen alternativa que se elige por sesión: **Peso muerto con banda o Swing 6 kg** y **Dead Bug o Twist 6 kg**.
+- **Temporizador guiado** con pitidos y vibración: entrada en calor (4 min de pedaleador + 2×20 s de soga), 40 min de fondo constante (35 + 5) o intervalos con soga (15 + 3×(2 min pesado, 30 s soga, 30 s pausa) + 16), descansos de 45 s y elongaciones. Mantiene la pantalla encendida cuando el navegador lo permite.
+- **Ejercicios**: guía de resistencia de las bandas, ficha técnica de cada ejercicio con la adaptación biomecánica, búsqueda directa en YouTube Shorts y la opción de fijar **tu propio video de referencia** (link de YouTube/Shorts o GIF/MP4 por https).
 - **Historial**: sesiones por semana (meta 3 a 4), RPE promedio, bandas usadas y notas. Se exporta e importa como JSON.
 - Recuerda la última banda que usaste en cada ejercicio para la próxima sesión.
 

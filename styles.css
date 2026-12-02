@@ -219,3 +219,19 @@ dialog .card { margin-bottom: 8px; }
   .ex-inputs { width: 100%; justify-content: flex-end; }
   .timer-clock { font-size: 2rem; }
 }
+
+/* Selector de alternativa (Peso muerto / Swing, Dead Bug / Twist) */
+.seg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 4px; }
+.seg-label { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.seg-btn {
+  min-height: 36px; padding: 4px 14px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: .9rem;
+}
+.seg-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+/* Guía de bandas */
+.bands { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.bands th, .bands td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.bands th { font-size: .8rem; color: var(--muted); }
+.bands td:nth-child(-n+2) { white-space: nowrap; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); }

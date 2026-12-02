@@ -3,61 +3,93 @@
 /* =========================================================
    DATOS DE LA RUTINA (fuente única de verdad)
    ========================================================= */
+/** Set de bandas circulares cerradas (Fibra Fitness), de la más liviana a la más pesada. */
+const BANDS = [
+  { id: 'amarilla', name: 'Amarilla', range: '2,27 – 6,80 kg', use: 'Calentamiento de hombros, movilidad y rotaciones.', color: '#facc15' },
+  { id: 'roja', name: 'Roja', range: '6,80 – 15,88 kg', use: 'Pull-aparts (aperturas de pecho/hombros) y trabajo de brazos.', color: '#dc2626' },
+  { id: 'negra', name: 'Negra', range: '11,34 – 29,45 kg', use: 'Remo de espalda (ideal para empezar) o empujes.', color: '#111827' },
+  { id: 'violeta', name: 'Violeta', range: '15,88 – 38,56 kg', use: 'Remo pesado y peso muerto (nivel intermedio).', color: '#7c3aed' },
+  { id: 'verde', name: 'Verde', range: '24,95 – 56,70 kg', use: 'Peso muerto pesado (ideal para piernas fuertes).', color: '#16a34a' }
+];
+const KB = 'Pesa rusa 6 kg';
+
 const EXERCISES = [
   {
-    id: 'remo', block: 'A', name: 'Remo en silla / de pie', short: 'Remo 35 lb',
+    id: 'remo', block: 'A', name: 'Remo sentado en silla con banda', short: 'Remo',
     target: 'Espalda media y postura', reps: '12 a 15', defReps: 15,
-    load: '35 lb (si te resulta liviana: 35 + 25 lb)', defLoad: '35 lb',
+    load: 'Banda Negra (11–29 kg) o Violeta (16–38 kg)', defLoad: 'Banda Negra',
     search: 'Remo con banda elastica de pie short',
     how: [
-      '<b>Sentado en silla:</b> en el borde de la silla, pies separados, banda por debajo de ambas plantas. Torso apenas inclinado, espalda derecha, tirá llevando los codos hacia atrás pegados a las costillas.',
-      '<b>De pie:</b> pisando la banda con pies al ancho de hombros, rodillas semi-flexionadas, torso a 45° y espalda recta, tirando hacia la cintura.'
+      '<b>Cómodo con banda cerrada:</b> sentate en el borde de la silla con los pies separados, pasá un extremo de la banda por debajo de ambos zapatos y agarrá el otro extremo con ambas manos.',
+      'Con la espalda derecha, llevá los codos hacia atrás pegados a las costillas juntando los omóplatos.'
     ],
-    tips: ['Juntá los omóplatos al final del tirón.', 'No redondees la espalda baja al inclinarte.']
+    tips: ['Juntá los omóplatos al final del tirón.', 'Si la Negra queda liviana, pasá a la Violeta.']
   },
   {
-    id: 'pullapart', block: 'A', name: 'Pull-aparts / Aperturas de hombros', short: 'Pull-aparts liviano',
+    id: 'pullapart', block: 'A', name: 'Pull-aparts / Aperturas de hombros', short: 'Pull-aparts',
     target: 'Espalda alta y hombros', reps: '12 a 15', defReps: 15,
-    load: '10 a 20 lb (liviana/media). NO uses la de 35 lb para no sobrecargar el cuello.', defLoad: '15 lb',
+    load: 'Banda Roja agarrada simple (un solo lado) o Amarilla. NO uses la Negra ni la Violeta: tensan el cuello.', defLoad: 'Banda Roja',
     search: 'Band pull apart tecnica short',
     how: [
       'De pie o sentado derecho en la silla, manos al ancho de los hombros, brazos extendidos al frente a la altura del pecho.',
-      'Abrí los brazos en cruz juntando los omóplatos y volvé controlando.'
+      'Abrí los brazos en cruz hasta tocar el pecho con la banda y volvé controlando.'
     ],
     tips: ['Hombros lejos de las orejas.', 'Movimiento lento en la vuelta.']
   },
   {
-    id: 'pmr', block: 'A', name: 'Peso muerto rumano ancho / Semi-Sumo', short: 'Peso muerto pies anchos',
-    target: 'Isquiotibiales, glúteos y cintura', reps: '12', defReps: 12,
-    load: '35 + 20/25 lb juntas (o 35 lb agarrada bien corta)', defLoad: '35 + 25 lb',
+    id: 'pmr', block: 'A', name: 'Peso muerto rumano postura ancha con banda', short: 'Peso muerto',
+    target: 'Isquiotibiales, glúteos y cintura', reps: '12 a 15', defReps: 12,
+    load: 'Banda Violeta (16–38 kg) o Verde (25–56 kg)', defLoad: 'Banda Violeta',
     search: 'Peso muerto rumano con banda elastica short',
     how: [
-      'De pie, pies más anchos que los hombros con las puntas levemente hacia afuera, pisando la banda.',
-      'Llevá la cadera hacia atrás: las rodillas y muslos dejan un canal amplio para el abdomen, así no te falta el aire.'
+      'Pisá la banda con ambos pies separados <b>más allá del ancho de tus hombros</b>, puntas levemente hacia afuera para dejar espacio libre al abdomen.',
+      'Agarrá el extremo superior con ambas manos, destrabá apenas las rodillas y llevá la cadera hacia atrás con la espalda totalmente recta. Subí apretando los glúteos.'
     ],
     tips: ['Espalda baja 100% recta.', 'Subí apretando glúteos, sin hiperextender.']
   },
   {
-    id: 'puente', block: 'B', name: 'Puente de glúteos con pies separados', short: 'Puente de glúteos',
+    id: 'swing', block: 'A', name: 'Kettlebell Swing con pesa rusa de 6 kg', short: 'Swing 6 kg', altOf: 'pmr',
+    target: 'Glúteos, cadera y cardio sin impacto', reps: '12 a 15', defReps: 15,
+    load: KB, defLoad: KB,
+    search: 'Kettlebell swing tecnica principiante short',
+    how: [
+      'Misma postura ancha que el peso muerto. Sujetá la pesa rusa con ambas manos entre las piernas.',
+      'Llevá la cadera hacia atrás y empujala fuerte hacia adelante para que la pesa suba por inercia hasta la altura del pecho.'
+    ],
+    tips: ['La fuerza sale de la cadera, no de los hombros.', 'Excelente para cardio y glúteos sin impacto.']
+  },
+  {
+    id: 'puente', block: 'B', name: 'Puente de glúteos con pesa rusa de 6 kg', short: 'Puente de glúteos',
     target: 'Glúteos e isquiotibiales', reps: '15 (2 s arriba)', defReps: 15,
-    load: 'Peso corporal (o banda de 35 lb cruzada sobre la cadera, extremos sujetos al piso con las manos)', defLoad: 'Peso corporal',
+    load: `${KB} (blanda: se apoya sobre la pelvis sin lastimar)`, defLoad: KB,
     search: 'Glute bridge tecnica short',
     how: [
-      'Boca arriba, pies separados al ancho de la colchoneta con las puntas un poco hacia afuera.',
-      'Empujá el piso con los talones apretando fuerte los glúteos. Sostené 2 segundos arriba.'
+      'Acostado boca arriba, pies separados al ancho de la colchoneta.',
+      'Apoyá la pesa rusa blanda sobre la cadera sujetándola con ambas manos, empujá el piso con los talones y apretá fuerte los glúteos arriba. Sostené 2 segundos.'
     ],
     tips: ['El empuje sale del talón, no de la punta.', 'No arquees la zona lumbar arriba.']
   },
   {
-    id: 'deadbug', block: 'B', name: 'Dead Bug adaptado con pies apoyados', short: 'Dead Bug pies apoyados',
+    id: 'deadbug', block: 'B', name: 'Dead Bug adaptado con pies apoyados', short: 'Dead Bug',
     target: 'Core y protección lumbar sin ahogo', reps: '12 totales (6 por lado)', defReps: 12,
     load: 'Peso corporal', defLoad: 'Peso corporal', bodyweight: true,
     search: 'Dead bug progression heel slides short',
     how: [
-      'Boca arriba con las dos plantas apoyadas (como en el puente). Aplastá la cintura contra el piso.',
-      'Estirá una sola pierna hacia adelante (deslizándola o en el aire) mientras llevás el brazo contrario hacia atrás. Volvé a apoyar y cambiá de lado.'
+      'Boca arriba con las dos plantas de los pies apoyadas en el piso y la cintura pegada a la colchoneta.',
+      'Estirá una sola pierna hacia adelante mientras llevás el brazo contrario hacia atrás. Volvé a apoyar el pie y cambiá de lado.'
     ],
     tips: ['Versión adaptada: dos piernas en el aire arquean la cintura y comprimen el diafragma.', 'Exhalá al estirar.']
+  },
+  {
+    id: 'twist', block: 'B', name: 'Twist ruso sentado con pesa rusa de 6 kg', short: 'Twist 6 kg', altOf: 'deadbug',
+    target: 'Core y oblicuos sin ahogo', reps: '12 totales (6 por lado)', defReps: 12,
+    load: KB, defLoad: KB,
+    search: 'Russian twist kettlebell principiante short',
+    how: [
+      'Sentado en la silla o en la colchoneta, torso levemente inclinado hacia atrás y espalda recta.',
+      'Sostené la pesa rusa frente al pecho y girá el torso suavemente de un lado al otro (6 giros por lado).'
+    ],
+    tips: ['Giro lento y controlado, sin tirones.', 'Si molesta la zona lumbar, volvé al Dead Bug.']
   }
 ];
 
@@ -92,25 +124,50 @@ const PEDAL = {
   ]
 };
 
-const EX = Object.fromEntries([...EXERCISES, ...STRETCHES, PEDAL].map(e => [e.id, e]));
+const ROPE = {
+  id: 'soga', name: 'Soga para saltar (sin impacto)',
+  search: 'saltar la soga sin impacto principiantes short',
+  how: [
+    '<b>Saltos suaves o "paso de boxeador":</b> alternando pies, sin despegar alto del piso. Bloques breves y controlados.',
+    '<b>Sin impacto:</b> giros de soga al costado del cuerpo (activan muñecas y hombros) o saltos simulados / marcha rápida.'
+  ],
+  tips: ['Con 95 kg, cuidá tobillos y rodillas: si sentís molestia, usá siempre la versión sin impacto.']
+};
+
+const EX = Object.fromEntries([...EXERCISES, ...STRETCHES, PEDAL, ROPE].map(e => [e.id, e]));
 const ROUNDS = 3;
 const BLOCK_A = ['remo', 'pullapart', 'pmr'];
 const BLOCK_B = ['puente', 'deadbug'];
+/** Ejercicios con alternativa: la posición (slot) se identifica por el ejercicio principal. */
+const ALTS = {
+  pmr: { label: 'Peso muerto', options: ['pmr', 'swing'], names: { pmr: 'Banda', swing: 'Swing 6 kg' } },
+  deadbug: { label: 'Core', options: ['deadbug', 'twist'], names: { deadbug: 'Dead Bug', twist: 'Twist 6 kg' } }
+};
 const WEEKLY_GOAL = 3;
 
 const TYPES = {
   fondo: { label: 'Fondo constante', hint: '35 min a ritmo aeróbico sostenido + 5 min suaves.' },
-  intervalos: { label: 'Cambios de ritmo', hint: '10 min estables + 5 bloques de 2 min pesado / 2 min suave + 10 min suaves.' }
+  intervalos: { label: 'Intervalos con soga', hint: '15 min estables + 3 bloques (2 min pesado · 30 s soga · 30 s pausa) + 16 min bajando la intensidad.' }
 };
+
+const WARMUP_PHASES = [
+  { label: 'Pedaleador suave: resistencia mínima, cadencia ágil', sec: 240, kind: 'easy' },
+  { label: 'Soga suave 1/2 (o giros de soga al costado)', sec: 20, kind: 'steady' },
+  { label: 'Pausa', sec: 10, kind: 'easy' },
+  { label: 'Soga suave 2/2 (o giros de soga al costado)', sec: 20, kind: 'steady' },
+  { label: 'Pausa: preparate para la fuerza', sec: 10, kind: 'easy' }
+];
 
 function mainPhases(type) {
   if (type === 'intervalos') {
-    const p = [{ label: 'Ritmo estable', sec: 600, kind: 'steady' }];
-    for (let i = 1; i <= 5; i++) {
-      p.push({ label: `Bloque ${i}/5 · PESADO (media vuelta de perilla o más cadencia)`, sec: 120, kind: 'hard' });
-      p.push({ label: `Bloque ${i}/5 · Suave`, sec: 120, kind: 'easy' });
+    // El PDF arma 15 + 3×3 + 15 = 39 min: se suma 1 min al cierre para completar los 40.
+    const p = [{ label: 'Ritmo estable', sec: 900, kind: 'steady' }];
+    for (let i = 1; i <= 3; i++) {
+      p.push({ label: `Bloque ${i}/3 · PEDALEO PESADO (subí la perilla de tensión)`, sec: 120, kind: 'hard' });
+      p.push({ label: `Bloque ${i}/3 · Soga suave (o marcha rápida sin impacto)`, sec: 30, kind: 'steady' });
+      p.push({ label: `Bloque ${i}/3 · Pausa`, sec: 30, kind: 'easy' });
     }
-    p.push({ label: 'Vuelta a la calma suave (bonus: últimos 5 min con las manos)', sec: 600, kind: 'easy' });
+    p.push({ label: 'Pedaleador bajando progresivamente la intensidad', sec: 960, kind: 'easy' });
     return p;
   }
   return [
@@ -177,13 +234,26 @@ function touchMeta(key) {
   store.set(K.meta, meta);
 }
 
+/**
+ * Carga sugerida para un ejercicio: la última que usaste, salvo que sea del equipamiento
+ * anterior (bandas en libras, o "Peso corporal" en un ejercicio que ahora lleva carga).
+ */
+function loadFor(id) {
+  const v = store.get(K.last, {})[id];
+  const legacy = !v || /\blb\b/i.test(v) || (v === 'Peso corporal' && !EX[id].bodyweight);
+  return legacy ? EX[id].defLoad : v;
+}
+
+/** Alternativa elegida para cada slot (las sesiones viejas no tienen `alt`). */
+const altOf = (s, slot) => s.alt?.[slot] || slot;
+
 function newSession(type) {
-  const last = store.get(K.last, {});
-  const row = id => ({ id, done: false, reps: EX[id].defReps, load: last[id] ?? EX[id].defLoad });
+  const row = id => ({ id, done: false, reps: EX[id].defReps, load: loadFor(id) });
   return {
     id: Date.now().toString(36),
     date: new Date().toISOString(),
     type,
+    alt: Object.fromEntries(Object.keys(ALTS).map(k => [k, k])),
     warmup: false,
     a: Array.from({ length: ROUNDS }, () => BLOCK_A.map(row)),
     b: Array.from({ length: ROUNDS }, () => BLOCK_B.map(row)),
@@ -262,9 +332,9 @@ function renderToday() {
       <section class="card">
         <h3>Cómo está armada la sesión</h3>
         <ol class="timeline">
-          <li><b>0–5'</b> Entrada en calor en el pedaleador (resistencia mínima, cadencia ágil).</li>
-          <li><b>5–20'</b> Fuerza: 3 vueltas de pie/silla y después 3 vueltas en colchoneta (bajás una sola vez al piso).</li>
-          <li><b>20–60'</b> Pedaleo principal de 40 min.</li>
+          <li><b>0–5'</b> Entrada en calor: 4 min de pedaleador suave + 1 min de soga suave o movilidad sin impacto.</li>
+          <li><b>5–20'</b> Fuerza: 3 vueltas de pie/silla y después 3 vueltas en colchoneta (bajás una sola vez al piso). Descansos de 30–45 s entre ejercicios.</li>
+          <li><b>20–60'</b> Cardio principal de 40 min: fondo constante o intervalos con soga.</li>
           <li><b>+3'</b> Elongación adaptada.</li>
         </ol>
       </section>`;
@@ -291,23 +361,26 @@ function renderToday() {
       <div class="row between"><h3>1 · Entrada en calor</h3><span class="chip">5 min</span></div>
       <label class="check big ${s.warmup ? 'done' : ''}">
         <input type="checkbox" data-path="warmup" ${s.warmup ? 'checked' : ''}>
-        <span>Pedaleador suave, alejado hacia adelante, espalda apoyada en la silla</span>
+        <span>4 min pedaleador suave (alejado hacia adelante, espalda en la silla) + 1 min soga suave o movilidad</span>
       </label>
       <div class="row gap">
         <button class="btn" data-act="timer-warmup">▶ Iniciar 5 min</button>
         <button class="btn ghost" data-act="info" data-id="pedaleador">Ver posición</button>
+        <button class="btn ghost" data-act="info" data-id="soga">Soga sin impacto</button>
       </div>
     </section>
 
     <section class="card">
       <div class="row between"><h3>2A · De pie / en silla</h3><span class="chip">3 vueltas</span></div>
-      <p class="muted small">Alterná los 3 ejercicios. Completá las 3 vueltas antes de ir al piso.</p>
+      <p class="muted small">Alterná los 3 ejercicios descansando 30–45 s entre cada uno. Completá las 3 vueltas antes de ir al piso.</p>
+      ${altPickerHTML(s, 'pmr')}
       ${s.a.map((rows, r) => roundHTML('a', r, rows)).join('')}
     </section>
 
     <section class="card">
       <div class="row between"><h3>2B · Colchoneta</h3><span class="chip">3 vueltas</span></div>
       <p class="muted small">Bajás al piso una sola vez.</p>
+      ${altPickerHTML(s, 'deadbug')}
       ${s.b.map((rows, r) => roundHTML('b', r, rows)).join('')}
     </section>
 
@@ -339,7 +412,7 @@ function renderToday() {
         <input type="range" min="1" max="10" data-path="rpe" value="${s.rpe}">
       </label>
       <label class="field">Notas (sensaciones, molestias, cambios de banda)
-        <textarea rows="3" data-path="notes" placeholder="Ej: el remo con 35 lb quedó liviano, probar 35+25">${esc(s.notes)}</textarea>
+        <textarea rows="3" data-path="notes" placeholder="Ej: el remo con la Negra quedó liviano, probar la Violeta">${esc(s.notes)}</textarea>
       </label>
       <div class="row gap">
         <button class="btn primary" data-act="finish">✔ Guardar sesión</button>
@@ -348,12 +421,22 @@ function renderToday() {
     </section>`;
 }
 
+function altPickerHTML(s, slot) {
+  const a = ALTS[slot];
+  const cur = altOf(s, slot);
+  return `
+    <div class="seg" role="group" aria-label="${esc(a.label)}">
+      <span class="seg-label">${esc(a.label)}:</span>
+      ${a.options.map(id => `<button class="seg-btn ${id === cur ? 'on' : ''}" data-act="alt" data-slot="${slot}" data-id="${id}" aria-pressed="${id === cur}">${esc(a.names[id])}</button>`).join('')}
+    </div>`;
+}
+
 function roundHTML(key, r, rows) {
   return `
     <div class="round">
       <div class="row between round-head">
         <h4>Vuelta ${r + 1}</h4>
-        <button class="btn ghost sm" data-act="rest">⏱ Descanso 60 s</button>
+        <button class="btn ghost sm" data-act="rest">⏱ Descanso 45 s</button>
       </div>
       ${rows.map((x, j) => {
         const ex = EX[x.id];
@@ -382,6 +465,7 @@ function cardHTML(ex, { editable = true } = {}) {
   return `
     <article class="card ex-card" id="ex-${ex.id}">
       <h3>${esc(ex.name)}</h3>
+      ${ex.altOf ? `<p class="muted small">Alternativa a: ${esc(EX[ex.altOf].name)}. La elegís en la sesión.</p>` : ''}
       ${chips ? `<div class="chips">${chips}</div>` : ''}
       <div class="media">${media}</div>
       <h4>Cómo se hace</h4>
@@ -405,15 +489,26 @@ function renderLibrary() {
   return `
     <section class="card">
       <h2>Guía de ejercicios</h2>
-      <p class="muted">Adaptación biomecánica: pies más separados (ancho de hombros o más) para que el abdomen no choque contra los muslos y respires cómodo.</p>
-      <nav class="jump">${[...EXERCISES, PEDAL, ...STRETCHES].map(e => `<a href="#ex-${e.id}" data-jump="1">${esc(e.short || e.name)}</a>`).join('')}</nav>
+      <p class="muted"><b>Equipamiento:</b> pedaleador compacto, set de 5 bandas circulares cerradas, pesa rusa blanda de 6 kg, soga para saltar y colchoneta.</p>
+      <p class="muted"><b>Adaptación biomecánica:</b> pies más separados (ancho de hombros o más) para que el abdomen no choque contra los muslos y respires cómodo. La soga va en bloques breves y controlados, o simulada sin impacto, para cuidar tobillos y rodillas.</p>
+      <nav class="jump"><a href="#bandas" data-jump="1">Bandas</a>${[...EXERCISES, PEDAL, ROPE, ...STRETCHES].map(e => `<a href="#ex-${e.id}" data-jump="1">${esc(e.short || e.name)}</a>`).join('')}</nav>
+    </section>
+    <section class="card" id="bandas">
+      <h3>Guía de resistencia de las bandas</h3>
+      <table class="bands">
+        <thead><tr><th>Banda</th><th>Resistencia</th><th>Uso en esta rutina</th></tr></thead>
+        <tbody>${BANDS.map(b => `
+          <tr><td><span class="dot" style="background:${b.color}"></span>${esc(b.name)}</td><td>${esc(b.range)}</td><td>${esc(b.use)}</td></tr>`).join('')}
+        </tbody>
+      </table>
     </section>
     <h2 class="section-title">Parte A · De pie / en silla</h2>
     ${EXERCISES.filter(e => e.block === 'A').map(e => cardHTML(e)).join('')}
     <h2 class="section-title">Parte B · Colchoneta</h2>
     ${EXERCISES.filter(e => e.block === 'B').map(e => cardHTML(e)).join('')}
-    <h2 class="section-title">Pedaleador</h2>
+    <h2 class="section-title">Cardio</h2>
     ${cardHTML(PEDAL)}
+    ${cardHTML(ROPE)}
     <h2 class="section-title">Elongación</h2>
     ${STRETCHES.map(e => cardHTML(e)).join('')}`;
 }
@@ -465,7 +560,7 @@ function renderHistory() {
         </div>
       </div>
       ${h.length ? h.map(s => {
-        const loads = ['remo', 'pmr'].map(id => {
+        const loads = ['remo', 'pmr', 'swing'].map(id => {
           const rows = s.a.flat().filter(x => x.id === id && x.done);
           return rows.length ? `${EX[id].short.split(' ')[0]} ${esc(rows[rows.length - 1].load)}` : null;
         }).filter(Boolean).join(' · ');
@@ -650,8 +745,19 @@ document.addEventListener('click', e => {
       saveCurrent(); render(); window.scrollTo(0, 0);
       break;
     case 'timer-warmup':
-      startTimer([{ label: 'Entrada en calor: resistencia mínima, cadencia ágil', sec: 300, kind: 'easy' }], () => markDone('warmup'));
+      startTimer(WARMUP_PHASES, () => markDone('warmup'));
       break;
+    case 'alt': {
+      // Cambia el ejercicio del slot en todas las vueltas; conserva lo ya tildado y las reps.
+      const { slot, id } = btn.dataset;
+      if (!s || altOf(s, slot) === id) return;
+      s.alt = { ...s.alt, [slot]: id };
+      [...s.a, ...s.b].forEach(rows => rows.forEach(x => {
+        if (ALTS[slot].options.includes(x.id)) { x.id = id; x.load = loadFor(id); }
+      }));
+      saveCurrent(); render();
+      break;
+    }
     case 'timer-main':
       startTimer(mainPhases(s.type), () => markDone('main'));
       break;
@@ -661,7 +767,7 @@ document.addEventListener('click', e => {
       break;
     }
     case 'rest':
-      startTimer([{ label: 'Descanso entre vueltas', sec: 60, kind: 'easy' }]);
+      startTimer([{ label: 'Descanso (30–45 s: saltá cuando estés listo)', sec: 45, kind: 'easy' }]);
       break;
     case 'info':
       $('#info-body').innerHTML = cardHTML(EX[btn.dataset.id], { editable: false });

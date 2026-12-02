@@ -7,9 +7,12 @@ Dejá acá un GIF por ejercicio con **este nombre exacto** y la app lo muestra s
 | `remo.gif` | Remo en silla / de pie |
 | `pullapart.gif` | Pull-aparts |
 | `pmr.gif` | Peso muerto rumano ancho |
-| `puente.gif` | Puente de glúteos |
+| `swing.gif` | Kettlebell Swing 6 kg |
+| `puente.gif` | Puente de glúteos con pesa rusa |
 | `deadbug.gif` | Dead Bug con pies apoyados |
+| `twist.gif` | Twist ruso con pesa rusa |
 | `pedaleador.gif` | Posición en el pedaleador |
+| `soga.gif` | Soga sin impacto |
 | `lumbar.gif` | Elongación espalda baja |
 | `cuadriceps.gif` | Elongación cuádriceps |
 | `pecho.gif` | Elongación pecho y hombros |
