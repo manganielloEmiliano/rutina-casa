@@ -475,6 +475,19 @@ function altPickerHTML(s, slot, act = 'alt') {
     </div>`;
 }
 
+/** Cargas posibles: todas las bandas + la pesa rusa. */
+const LOADS = [...BANDS.map(b => `Banda ${b.name}`), KB];
+
+/**
+ * Selector de carga. Un <input list> filtraba las sugerencias por el texto ya cargado
+ * y solo mostraba la banda actual; un <select> muestra siempre todas las opciones.
+ * Un valor fuera de la lista (de sesiones viejas) se conserva como opción extra.
+ */
+function loadSelectHTML(path, value) {
+  const opts = LOADS.includes(value) || !value ? LOADS : [value, ...LOADS];
+  return `<select data-path="${path}">${opts.map(o => `<option ${o === value ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+}
+
 function roundHTML(key, r, rows) {
   return `
     <div class="round">
@@ -490,7 +503,7 @@ function roundHTML(key, r, rows) {
             <label class="check"><input type="checkbox" data-path="${p}.done" ${x.done ? 'checked' : ''}><span>${esc(ex.short)}</span></label>
             <div class="ex-inputs">
               <label class="mini">Reps<input type="number" inputmode="numeric" min="0" max="99" data-path="${p}.reps" value="${esc(x.reps)}"></label>
-              ${ex.bodyweight ? '' : `<label class="mini wide">Banda<input type="text" list="bands" data-path="${p}.load" value="${esc(x.load)}"></label>`}
+              ${ex.bodyweight ? '' : `<label class="mini wide">Banda${loadSelectHTML(`${p}.load`, x.load)}</label>`}
               <button class="icon-btn" data-act="info" data-id="${ex.id}" aria-label="Ver técnica de ${esc(ex.name)}">?</button>
             </div>
           </div>`;
