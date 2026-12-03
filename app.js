@@ -503,7 +503,7 @@ function roundHTML(key, r, rows) {
             <label class="check"><input type="checkbox" data-path="${p}.done" ${x.done ? 'checked' : ''}><span>${esc(ex.short)}</span></label>
             <div class="ex-inputs">
               <label class="mini">Reps<input type="number" inputmode="numeric" min="0" max="99" data-path="${p}.reps" value="${esc(x.reps)}"></label>
-              ${ex.bodyweight ? '' : `<label class="mini wide">Banda${loadSelectHTML(`${p}.load`, x.load)}</label>`}
+              ${ex.bodyweight ? '' : `<label class="mini wide">Carga${loadSelectHTML(`${p}.load`, x.load)}</label>`}
               <button class="icon-btn" data-act="info" data-id="${ex.id}" aria-label="Ver técnica de ${esc(ex.name)}">?</button>
             </div>
           </div>`;
