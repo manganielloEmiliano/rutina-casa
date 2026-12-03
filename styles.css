@@ -237,3 +237,5 @@ dialog .card { margin-bottom: 8px; }
 .bands th { font-size: .8rem; color: var(--muted); }
 .bands td:nth-child(-n+2) { white-space: nowrap; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); }
+.hist-edit { margin-top: 8px; padding-top: 4px; border-top: 1px dashed var(--line); }
+.icon-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }

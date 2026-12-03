@@ -237,7 +237,8 @@ const state = {
   current: store.get(K.current, null),
   history: store.get(K.history, []),
   videos: store.get(K.videos, {}),
-  deleted: store.get(K.deleted, [])
+  deleted: store.get(K.deleted, []),
+  editing: null
 };
 
 /** Marca la fecha del último cambio de un dato "gana el más reciente" (videos / bandas). */
@@ -259,6 +260,14 @@ function loadFor(id) {
 
 /** Alternativa elegida para cada slot (las sesiones viejas no tienen `alt`). */
 const altOf = (s, slot) => s.alt?.[slot] || slot;
+
+/** Cambia el ejercicio del slot en todas las vueltas; conserva lo ya tildado y las reps. */
+function applyAlt(s, slot, id) {
+  s.alt = { ...s.alt, [slot]: id };
+  [...s.a, ...s.b].forEach(rows => rows.forEach(x => {
+    if (ALTS[slot].options.includes(x.id)) { x.id = id; x.load = loadFor(id); }
+  }));
+}
 
 function newSession(type) {
   const row = id => ({ id, done: false, reps: EX[id].defReps, load: loadFor(id) });
@@ -456,13 +465,13 @@ function renderToday() {
     </section>`;
 }
 
-function altPickerHTML(s, slot) {
+function altPickerHTML(s, slot, act = 'alt') {
   const a = ALTS[slot];
   const cur = altOf(s, slot);
   return `
     <div class="seg" role="group" aria-label="${esc(a.label)}">
       <span class="seg-label">${esc(a.label)}:</span>
-      ${a.options.map(id => `<button class="seg-btn ${id === cur ? 'on' : ''}" data-act="alt" data-slot="${slot}" data-id="${id}" aria-pressed="${id === cur}">${esc(a.names[id])}</button>`).join('')}
+      ${a.options.map(id => `<button class="seg-btn ${id === cur ? 'on' : ''}" data-act="${act}" data-sid="${esc(s.id)}" data-slot="${slot}" data-id="${id}" aria-pressed="${id === cur}">${esc(a.names[id])}</button>`).join('')}
     </div>`;
 }
 
@@ -599,6 +608,8 @@ function renderHistory() {
           const rows = s.a.flat().filter(x => x.id === id && x.done);
           return rows.length ? `${label} ${esc(rows[rows.length - 1].load)}` : null;
         }).filter(Boolean).join(' · ');
+        // Solo las sesiones de la rutina actual (con `alt`) tienen alternativas para corregir.
+        const editing = state.editing === s.id && !!s.alt;
         return `
           <article class="hist">
             <div class="row between">
@@ -606,11 +617,15 @@ function renderHistory() {
                 <b>${new Date(s.date).toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</b>
                 <span class="chip">${esc(TYPES[s.type]?.label || s.type)}</span>
               </div>
-              <button class="icon-btn" data-act="delete" data-id="${esc(s.id)}" aria-label="Borrar sesión">✕</button>
+              <div class="row gap">
+                ${s.alt ? `<button class="icon-btn" data-act="hist-edit" data-id="${esc(s.id)}" aria-label="Corregir ejercicios" aria-pressed="${editing}">✎</button>` : ''}
+                <button class="icon-btn" data-act="delete" data-id="${esc(s.id)}" aria-label="Borrar sesión">✕</button>
+              </div>
             </div>
             <div class="bar thin"><span style="width:${s.pct}%"></span></div>
             <p class="small muted">${s.pct}% completado · RPE ${esc(s.rpe)}/10${loads ? ' · ' + loads : ''}</p>
             ${s.notes ? `<p class="small">${esc(s.notes)}</p>` : ''}
+            ${editing ? `<div class="hist-edit">${Object.keys(ALTS).map(slot => altPickerHTML(s, slot, 'hist-alt')).join('')}</div>` : ''}
           </article>`;
       }).join('') : '<p class="muted">Todavía no hay sesiones guardadas.</p>'}
     </section>`;
@@ -783,14 +798,26 @@ document.addEventListener('click', e => {
       startTimer(WARMUP_PHASES, () => markDone('warmup'));
       break;
     case 'alt': {
-      // Cambia el ejercicio del slot en todas las vueltas; conserva lo ya tildado y las reps.
       const { slot, id } = btn.dataset;
       if (!s || altOf(s, slot) === id) return;
-      s.alt = { ...s.alt, [slot]: id };
-      [...s.a, ...s.b].forEach(rows => rows.forEach(x => {
-        if (ALTS[slot].options.includes(x.id)) { x.id = id; x.load = loadFor(id); }
-      }));
+      applyAlt(s, slot, id);
       saveCurrent(); render();
+      break;
+    }
+    case 'hist-edit':
+      state.editing = state.editing === btn.dataset.id ? null : btn.dataset.id;
+      render();
+      break;
+    case 'hist-alt': {
+      // Corrige qué alternativa se hizo en una sesión ya guardada. `editedAt` hace que
+      // esta versión le gane a las copias viejas de los otros dispositivos al sincronizar.
+      const { sid, slot, id } = btn.dataset;
+      const h = state.history.find(x => x.id === sid);
+      if (!h || altOf(h, slot) === id) return;
+      applyAlt(h, slot, id);
+      h.editedAt = new Date().toISOString();
+      store.set(K.history, state.history); render();
+      scheduleSync();
       break;
     }
     case 'timer-main':
@@ -953,8 +980,12 @@ function mergeData(remote) {
   const deleted = [...new Set([...state.deleted, ...(remote.deleted || [])])];
   const del = new Set(deleted);
   const byId = new Map();
+  // Si una sesión se corrigió, gana la versión editada más reciente (empate: la local).
+  const ver = h => h.editedAt || '';
   [...(remote.history || []), ...state.history].forEach(h => {
-    if (h && h.id && !del.has(h.id)) byId.set(h.id, h);
+    if (!h || !h.id || del.has(h.id)) return;
+    const prev = byId.get(h.id);
+    if (!prev || ver(h) >= ver(prev)) byId.set(h.id, h);
   });
   const newest = (key, localVal, remoteVal) =>
     remoteVal && (rmeta[key] || '') > (meta[key] || '') ? [remoteVal, rmeta[key]] : [localVal, meta[key] || rmeta[key]];
@@ -981,7 +1012,7 @@ function mergeData(remote) {
 }
 
 const fingerprint = d => JSON.stringify([
-  (d.history || []).map(h => h.id).sort(), [...(d.deleted || [])].sort(), d.videos || {}, d.lastLoad || {},
+  (d.history || []).map(h => `${h.id}@${h.editedAt || ''}`).sort(), [...(d.deleted || [])].sort(), d.videos || {}, d.lastLoad || {},
   d.currentAt || '', d.current?.id || null
 ]);
 
