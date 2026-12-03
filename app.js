@@ -48,6 +48,17 @@ const EXERCISES = [
     tips: ['Espalda baja 100% recta.', 'Subí apretando glúteos, sin hiperextender.']
   },
   {
+    id: 'pmkb', block: 'A', name: 'Peso muerto postura ancha con pesa rusa de 6 kg', short: 'Peso muerto 6 kg', altOf: 'pmr',
+    target: 'Isquiotibiales, glúteos y cintura', reps: '12 a 15', defReps: 15,
+    load: KB, defLoad: KB,
+    search: 'Kettlebell deadlift tecnica principiante short',
+    how: [
+      'Pies separados <b>más allá del ancho de los hombros</b>, puntas levemente hacia afuera, y la pesa rusa en el piso entre los pies (a la altura de los tobillos).',
+      'Destrabá apenas las rodillas y llevá la cadera hacia atrás con la espalda totalmente recta hasta agarrar el asa con ambas manos. Subí empujando el piso y apretando los glúteos; bajá la pesa controlando.'
+    ],
+    tips: ['Espalda baja 100% recta: la pesa baja porque la cadera va atrás, no porque se curva la espalda.', 'Con 6 kg queda liviano: bajá lento (3 s) y hacé una pausa abajo. Si igual sobra, volvé a la banda Violeta o Verde.']
+  },
+  {
     id: 'swing', block: 'A', name: 'Kettlebell Swing con pesa rusa de 6 kg', short: 'Swing 6 kg', altOf: 'pmr',
     target: 'Glúteos, cadera y cardio sin impacto', reps: '12 a 15', defReps: 15,
     load: KB, defLoad: KB,
@@ -140,10 +151,12 @@ const BLOCK_A = ['remo', 'pullapart', 'pmr'];
 const BLOCK_B = ['puente', 'deadbug'];
 /** Ejercicios con alternativa: la posición (slot) se identifica por el ejercicio principal. */
 const ALTS = {
-  pmr: { label: 'Peso muerto', options: ['pmr', 'swing'], names: { pmr: 'Banda', swing: 'Swing 6 kg' } },
+  pmr: { label: 'Peso muerto', options: ['pmr', 'pmkb', 'swing'], names: { pmr: 'Banda', pmkb: 'Pesa 6 kg', swing: 'Swing 6 kg' } },
   deadbug: { label: 'Core', options: ['deadbug', 'twist'], names: { deadbug: 'Dead Bug', twist: 'Twist 6 kg' } }
 };
 const WEEKLY_GOAL = 3;
+/** Cargas que se resumen en cada sesión del historial. */
+const HIST_LOADS = { remo: 'Remo', pmr: 'P. muerto', pmkb: 'P. muerto', swing: 'Swing' };
 
 const TYPES = {
   fondo: { label: 'Fondo constante', hint: '35 min a ritmo aeróbico sostenido + 5 min suaves.' },
@@ -582,9 +595,9 @@ function renderHistory() {
         </div>
       </div>
       ${h.length ? h.map(s => {
-        const loads = ['remo', 'pmr', 'swing'].map(id => {
+        const loads = Object.entries(HIST_LOADS).map(([id, label]) => {
           const rows = s.a.flat().filter(x => x.id === id && x.done);
-          return rows.length ? `${EX[id].short.split(' ')[0]} ${esc(rows[rows.length - 1].load)}` : null;
+          return rows.length ? `${label} ${esc(rows[rows.length - 1].load)}` : null;
         }).filter(Boolean).join(' · ');
         return `
           <article class="hist">
