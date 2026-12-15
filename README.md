@@ -4,7 +4,7 @@ App web estática para seguir la rutina de entrenamiento en casa: pedaleador com
 
 ## Qué hace
 
-- **Hoy**: checklist de la sesión por bloques (entrada en calor → 3 vueltas de pie/silla → 3 vueltas en colchoneta → 40 min de cardio → elongación), con reps y banda editables por vuelta. Dos ejercicios tienen alternativa que se elige por sesión: **Peso muerto con banda, Peso muerto 6 kg o Swing 6 kg** y **Dead Bug o Twist 6 kg**. El Swing alto y el Pullover de 6 kg son fijos en la colchoneta.
+- **Hoy**: checklist de la sesión por bloques (entrada en calor → 3 vueltas de pie → 3 vueltas en colchoneta → 40 min de cardio → elongación), con reps y banda editables por vuelta. Dos ejercicios tienen alternativa que se elige por sesión: **Peso muerto con banda, Peso muerto 6 kg o Swing 6 kg** y **Dead Bug o Twist 6 kg**. El Swing alto (de pie) y el Pullover (colchoneta) de 6 kg son fijos.
 - **Temporizador guiado** con pitidos y vibración: entrada en calor (4 min de pedaleador + 2×20 s de soga), 40 min de fondo constante (35 + 5) o intervalos con soga (15 + 3×(2 min pesado, 30 s soga, 30 s pausa) + 16), descansos de 45 s y elongaciones. Mantiene la pantalla encendida cuando el navegador lo permite.
 - **Ejercicios**: guía de resistencia de las bandas, ficha técnica de cada ejercicio con la adaptación biomecánica, búsqueda directa en YouTube Shorts y la opción de fijar **tu propio video de referencia** (link de YouTube/Shorts o GIF/MP4 por https).
 - **Historial**: sesiones por semana (meta 3 a 4), RPE promedio, bandas usadas y notas. Se exporta e importa como JSON.

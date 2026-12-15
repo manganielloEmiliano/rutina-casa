@@ -15,15 +15,15 @@ const KB = 'Pesa rusa 6 kg';
 
 const EXERCISES = [
   {
-    id: 'remo', block: 'A', name: 'Remo sentado en silla con banda', short: 'Remo',
+    id: 'remo', block: 'A', name: 'Remo inclinado de pie con banda', short: 'Remo',
     target: 'Espalda media y postura', reps: '12 a 15', defReps: 15,
     load: 'Banda Negra (11–29 kg) o Violeta (16–38 kg)', defLoad: 'Banda Negra',
-    search: 'Remo con banda elastica de pie short',
+    search: 'Remo inclinado con banda elastica de pie short',
     how: [
-      '<b>Cómodo con banda cerrada:</b> sentate en el borde de la silla con los pies separados, pasá un extremo de la banda por debajo de ambos zapatos y agarrá el otro extremo con ambas manos.',
-      'Con la espalda derecha, llevá los codos hacia atrás pegados a las costillas juntando los omóplatos.'
+      'Pisá la banda con ambos pies separados <b>al ancho de los hombros o un poco más</b> y agarrá el otro extremo con ambas manos. Rodillas semiflexionadas y torso inclinado a 45° con la espalda recta.',
+      'Sin mover el torso, llevá los codos hacia atrás pegados al cuerpo juntando los omóplatos. Volvé controlando.'
     ],
-    tips: ['Juntá los omóplatos al final del tirón.', 'Si la Negra queda liviana, pasá a la Violeta.']
+    tips: ['Juntá los omóplatos al final del tirón.', 'Si la Negra queda liviana, pasá a la Violeta.', 'Si se cansa la cintura, hacelo sentado en el borde de la silla, con la banda debajo de los pies.']
   },
   {
     id: 'pullapart', block: 'A', name: 'Pull-aparts / Aperturas de hombros', short: 'Pull-aparts',
@@ -70,6 +70,18 @@ const EXERCISES = [
     tips: ['La fuerza sale de la cadera, no de los hombros.', 'Excelente para cardio y glúteos sin impacto.']
   },
   {
+    id: 'swingalto', block: 'A', name: 'Swing alto a una mano con pesa rusa de 6 kg', short: 'Swing alto 6 kg',
+    target: 'Glúteos, cadera, hombros y core', reps: '12 a 15 totales (6 a 8 por lado)', defReps: 12,
+    load: KB, defLoad: KB,
+    search: 'Kettlebell swing a una mano tecnica short',
+    how: [
+      'De pie, pies separados <b>más allá del ancho de los hombros</b>. Sujetá la pesa rusa con una mano y llevala hacia atrás entre las piernas, con la cadera atrás y la espalda recta.',
+      'Extendé la cadera con fuerza y acompañá la pesa con el brazo hasta que quede sobre la cabeza. Bajala controlando, de nuevo entre las piernas.',
+      'Hacé 6 a 8 repeticiones con un brazo, cambiá de mano y completá el otro lado sin frenar el ritmo.'
+    ],
+    tips: ['El impulso sale de la cadera; el brazo solo guía.', 'Arriba apretá abdomen y glúteos: no rotes el torso ni arquees la cintura.', 'Hacelo sobre piso firme, no sobre la colchoneta. Dejá espacio libre adelante y arriba.', 'Si molestan los hombros o la cintura, subí solo hasta el pecho.']
+  },
+  {
     id: 'puente', block: 'B', name: 'Puente de glúteos con pesa rusa de 6 kg', short: 'Puente de glúteos',
     target: 'Glúteos e isquiotibiales', reps: '15 (2 s arriba)', defReps: 15,
     load: `${KB} (blanda: se apoya sobre la pelvis sin lastimar)`, defLoad: KB,
@@ -101,17 +113,6 @@ const EXERCISES = [
       'Sostené la pesa rusa frente al pecho y girá el torso suavemente de un lado al otro (6 giros por lado).'
     ],
     tips: ['Giro lento y controlado, sin tirones.', 'Si molesta la zona lumbar, volvé al Dead Bug.']
-  },
-  {
-    id: 'swingalto', block: 'B', name: 'Swing sobre la cabeza con pesa rusa de 6 kg', short: 'Swing alto 6 kg',
-    target: 'Glúteos, cadera, hombros y core', reps: '12 a 15', defReps: 12,
-    load: KB, defLoad: KB,
-    search: 'American kettlebell swing tecnica short',
-    how: [
-      'De pie, pies separados <b>más allá del ancho de los hombros</b>. Sujetá la pesa rusa con ambas manos y llevala hacia atrás entre las piernas, con la cadera atrás y la espalda recta.',
-      'Extendé la cadera con fuerza y acompañá la pesa con los brazos hasta que quede sobre la cabeza. Bajala controlando, de nuevo entre las piernas.'
-    ],
-    tips: ['El impulso sale de la cadera; los brazos solo guían.', 'Arriba apretá abdomen y glúteos: no arquees la cintura.', 'Pies firmes: si la colchoneta se mueve o es muy blanda, hacelo sobre el piso. Dejá espacio libre adelante y arriba.', 'Si molestan los hombros o la cintura, subí solo hasta el pecho.']
   },
   {
     id: 'pullover', block: 'B', name: 'Pullover en el piso con pesa rusa de 6 kg', short: 'Pullover 6 kg',
@@ -169,9 +170,9 @@ const ROPE = {
 
 const EX = Object.fromEntries([...EXERCISES, ...STRETCHES, PEDAL, ROPE].map(e => [e.id, e]));
 const ROUNDS = 3;
-const BLOCK_A = ['remo', 'pullapart', 'pmr'];
-// El swing alto va primero: es de pie, y así el resto de la vuelta se hace sin levantarse.
-const BLOCK_B = ['swingalto', 'puente', 'deadbug', 'pullover'];
+// Intercala espalda/hombros con cadera para que el swing alto y el peso muerto no queden seguidos.
+const BLOCK_A = ['remo', 'swingalto', 'pullapart', 'pmr'];
+const BLOCK_B = ['puente', 'deadbug', 'pullover'];
 /** Ejercicios con alternativa: la posición (slot) se identifica por el ejercicio principal. */
 const ALTS = {
   pmr: { label: 'Peso muerto', options: ['pmr', 'pmkb', 'swing'], names: { pmr: 'Banda', pmkb: 'Pesa 6 kg', swing: 'Swing 6 kg' } },
@@ -391,7 +392,7 @@ function renderToday() {
         <h3>Cómo está armada la sesión</h3>
         <ol class="timeline">
           <li><b>0–5'</b> Entrada en calor: 4 min de pedaleador suave + 1 min de soga suave o movilidad sin impacto.</li>
-          <li><b>5–28'</b> Fuerza: 3 vueltas de pie/silla y después 3 vueltas en colchoneta (el swing alto de pie y el resto en el piso). Descansos de 30–45 s entre ejercicios.</li>
+          <li><b>5–28'</b> Fuerza: 3 vueltas de pie y después 3 vueltas en colchoneta (bajás una sola vez al piso). Descansos de 30–45 s entre ejercicios.</li>
           <li><b>28–68'</b> Cardio principal de 40 min: fondo constante o intervalos con soga.</li>
           <li><b>+3'</b> Elongación adaptada.</li>
         </ol>
@@ -438,15 +439,15 @@ function renderToday() {
     </section>
 
     <section class="card">
-      <div class="row between"><h3>2A · De pie / en silla</h3><span class="chip">3 vueltas</span></div>
-      <p class="muted small">Alterná los 3 ejercicios descansando 30–45 s entre cada uno. Completá las 3 vueltas antes de ir al piso.</p>
+      <div class="row between"><h3>2A · De pie</h3><span class="chip">3 vueltas</span></div>
+      <p class="muted small">Alterná los 4 ejercicios descansando 30–45 s entre cada uno. Completá las 3 vueltas antes de ir al piso.</p>
       ${altPickerHTML(s, 'pmr')}
       ${s.a.map((rows, r) => roundHTML('a', r, rows)).join('')}
     </section>
 
     <section class="card">
       <div class="row between"><h3>2B · Colchoneta</h3><span class="chip">3 vueltas</span></div>
-      <p class="muted small">Empezás cada vuelta de pie con el swing alto y seguís en el piso con los otros 3.</p>
+      <p class="muted small">Bajás al piso una sola vez.</p>
       ${altPickerHTML(s, 'deadbug')}
       ${s.b.map((rows, r) => roundHTML('b', r, rows)).join('')}
     </section>
@@ -582,7 +583,7 @@ function renderLibrary() {
         </tbody>
       </table>
     </section>
-    <h2 class="section-title">Parte A · De pie / en silla</h2>
+    <h2 class="section-title">Parte A · De pie</h2>
     ${EXERCISES.filter(e => e.block === 'A').map(e => cardHTML(e)).join('')}
     <h2 class="section-title">Parte B · Colchoneta</h2>
     ${EXERCISES.filter(e => e.block === 'B').map(e => cardHTML(e)).join('')}
