@@ -11,6 +11,8 @@ Dejá acá un GIF por ejercicio con **este nombre exacto** y la app lo muestra s
 | `puente.gif` | Puente de glúteos con pesa rusa |
 | `deadbug.gif` | Dead Bug con pies apoyados |
 | `twist.gif` | Twist ruso con pesa rusa |
+| `swingalto.gif` | Swing sobre la cabeza con pesa rusa |
+| `pullover.gif` | Pullover en el piso con pesa rusa |
 | `pedaleador.gif` | Posición en el pedaleador |
 | `soga.gif` | Soga sin impacto |
 | `lumbar.gif` | Elongación espalda baja |

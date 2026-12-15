@@ -101,6 +101,28 @@ const EXERCISES = [
       'Sostené la pesa rusa frente al pecho y girá el torso suavemente de un lado al otro (6 giros por lado).'
     ],
     tips: ['Giro lento y controlado, sin tirones.', 'Si molesta la zona lumbar, volvé al Dead Bug.']
+  },
+  {
+    id: 'swingalto', block: 'B', name: 'Swing sobre la cabeza con pesa rusa de 6 kg', short: 'Swing alto 6 kg',
+    target: 'Glúteos, cadera, hombros y core', reps: '12 a 15', defReps: 12,
+    load: KB, defLoad: KB,
+    search: 'American kettlebell swing tecnica short',
+    how: [
+      'De pie, pies separados <b>más allá del ancho de los hombros</b>. Sujetá la pesa rusa con ambas manos y llevala hacia atrás entre las piernas, con la cadera atrás y la espalda recta.',
+      'Extendé la cadera con fuerza y acompañá la pesa con los brazos hasta que quede sobre la cabeza. Bajala controlando, de nuevo entre las piernas.'
+    ],
+    tips: ['El impulso sale de la cadera; los brazos solo guían.', 'Arriba apretá abdomen y glúteos: no arquees la cintura.', 'Pies firmes: si la colchoneta se mueve o es muy blanda, hacelo sobre el piso. Dejá espacio libre adelante y arriba.', 'Si molestan los hombros o la cintura, subí solo hasta el pecho.']
+  },
+  {
+    id: 'pullover', block: 'B', name: 'Pullover en el piso con pesa rusa de 6 kg', short: 'Pullover 6 kg',
+    target: 'Pecho, dorsales y tríceps', reps: '12 a 15', defReps: 12,
+    load: KB, defLoad: KB,
+    search: 'Kettlebell pullover en el piso tecnica short',
+    how: [
+      'Boca arriba en la colchoneta, rodillas flexionadas y pies apoyados. Sostené la pesa rusa con ambas manos sobre el pecho, con los brazos casi estirados.',
+      'Llevá la pesa hacia atrás por encima de la cabeza, en arco, hasta que los brazos queden cerca del piso. Volvé por el mismo camino hasta dejarla sobre el pecho.'
+    ],
+    tips: ['Codos apenas flexionados y fijos: el movimiento sale de los hombros.', 'Cintura pegada a la colchoneta: si se arquea, acortá el recorrido.', 'Inhalá al llevarla atrás y exhalá al volver.', 'Agarrá firme la pesa: pasa por encima de la cara. Si molesta el hombro, bajá menos.']
   }
 ];
 
@@ -148,7 +170,8 @@ const ROPE = {
 const EX = Object.fromEntries([...EXERCISES, ...STRETCHES, PEDAL, ROPE].map(e => [e.id, e]));
 const ROUNDS = 3;
 const BLOCK_A = ['remo', 'pullapart', 'pmr'];
-const BLOCK_B = ['puente', 'deadbug'];
+// El swing alto va primero: es de pie, y así el resto de la vuelta se hace sin levantarse.
+const BLOCK_B = ['swingalto', 'puente', 'deadbug', 'pullover'];
 /** Ejercicios con alternativa: la posición (slot) se identifica por el ejercicio principal. */
 const ALTS = {
   pmr: { label: 'Peso muerto', options: ['pmr', 'pmkb', 'swing'], names: { pmr: 'Banda', pmkb: 'Pesa 6 kg', swing: 'Swing 6 kg' } },
@@ -368,8 +391,8 @@ function renderToday() {
         <h3>Cómo está armada la sesión</h3>
         <ol class="timeline">
           <li><b>0–5'</b> Entrada en calor: 4 min de pedaleador suave + 1 min de soga suave o movilidad sin impacto.</li>
-          <li><b>5–20'</b> Fuerza: 3 vueltas de pie/silla y después 3 vueltas en colchoneta (bajás una sola vez al piso). Descansos de 30–45 s entre ejercicios.</li>
-          <li><b>20–60'</b> Cardio principal de 40 min: fondo constante o intervalos con soga.</li>
+          <li><b>5–28'</b> Fuerza: 3 vueltas de pie/silla y después 3 vueltas en colchoneta (el swing alto de pie y el resto en el piso). Descansos de 30–45 s entre ejercicios.</li>
+          <li><b>28–68'</b> Cardio principal de 40 min: fondo constante o intervalos con soga.</li>
           <li><b>+3'</b> Elongación adaptada.</li>
         </ol>
       </section>`;
@@ -423,7 +446,7 @@ function renderToday() {
 
     <section class="card">
       <div class="row between"><h3>2B · Colchoneta</h3><span class="chip">3 vueltas</span></div>
-      <p class="muted small">Bajás al piso una sola vez.</p>
+      <p class="muted small">Empezás cada vuelta de pie con el swing alto y seguís en el piso con los otros 3.</p>
       ${altPickerHTML(s, 'deadbug')}
       ${s.b.map((rows, r) => roundHTML('b', r, rows)).join('')}
     </section>
